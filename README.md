@@ -4,7 +4,7 @@
 
 > English localisation fork: the installer, theme and account interfaces use English. Screenshots and historical upstream documentation may still show Chinese. The localised installer must be rebuilt and tested; upstream binaries do not contain these changes.
 
-[English](README.md) · [繁體中文](README.zh-TW.md) · [Download Windows installer v2.1.1](https://github.com/Acrotwit/codex-glass-themes/releases/download/v2.1.1/ChatGPT-Glass-Themes-Setup-2.1.1-win-x64.exe) · [Upstream v2.1.0 EXE (original language)](https://github.com/mabyes1/codex-glass-themes/releases/download/v2.1.0/ChatGPT-Glass-Themes-Setup-2.1.0-win-x64.exe) · [Build from source](packaging/README.md)
+[English](README.md) · [繁體中文](README.zh-TW.md) · [Download English installer v2.1.0](https://github.com/Acrotwit/codex-glass-themes/releases/download/v2.1.0-en/ChatGPT-Glass-Themes-Setup-2.1.0-en-win-x64.exe) · [Upstream v2.1.0 EXE (original language)](https://github.com/mabyes1/codex-glass-themes/releases/download/v2.1.0/ChatGPT-Glass-Themes-Setup-2.1.0-win-x64.exe) · [Build from source](packaging/README.md)
 
 Make the Windows Codex app feel like your workspace. Choose clear glass, a favorite image, a quiet aquarium, or the Milky Way. Keep text readable, save your preferences, and launch Codex from its usual icon.
 
@@ -72,8 +72,8 @@ You need the official **Windows x64 Codex package, `OpenAI.Codex`**, installed f
 
 Windows 11 build 22621+ uses native background effects. On older supported builds, the compatibility mode softens the theme inside the window; it does not blur the desktop. ARM64 is not supported by this installer.
 
-1. [Download the Windows installer v2.1.1](https://github.com/Acrotwit/codex-glass-themes/releases/download/v2.1.1/ChatGPT-Glass-Themes-Setup-2.1.1-win-x64.exe) or [build it from source](packaging/README.md).
-2. Run the installer under your normal Windows account. Use **Browse…** or enter a dedicated folder on a fixed local NTFS drive, such as `D:\Utilities\CodexGlass`. The default is `%USERPROFILE%\CodexGlass`. Click **Install and enable**.
+1. [Download the translation-only Windows installer v2.1.0](https://github.com/Acrotwit/codex-glass-themes/releases/download/v2.1.0-en/ChatGPT-Glass-Themes-Setup-2.1.0-en-win-x64.exe) or [build the current source](packaging/README.md). The translation-only installer predates the gallery.
+2. Run the installer under your normal Windows account and follow the prompts. The translation-only installer uses `%USERPROFILE%\CodexGlass`.
 3. If Codex was already running during installation, finish your work and **fully quit it once**, then reopen it from its usual Start menu or taskbar icon.
 4. Click **Theme** near the top of the window. Choose a mode and make it yours.
 
