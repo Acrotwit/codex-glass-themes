@@ -1,0 +1,34 @@
+name: Publish the translation-only Windows installer
+on:
+  push:
+    branches: [release/windows-installer-v2.1.0-en]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 37183d3a33e81945d8488f729fde048fa2bfc444
+          persist-credentials: false
+      - name: Build translation-only installer
+        shell: powershell
+        run: |
+          & .\packaging\Get-NodeRuntime.ps1
+          & .\packaging\Build-Installer.ps1 -Version 2.1.0
+      - name: Upload installer and publish release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=v2.1.0-en
+          asset=ChatGPT-Glass-Themes-Setup-2.1.0-en-win-x64.exe
+          mv dist/ChatGPT-Glass-Themes-Setup-2.1.0-win-x64.exe "dist/$asset"
+          size=$(wc -c < "dist/$asset" | tr -d '[:space:]')
+          test "$size" -gt 0
+          gh release create "$tag" "dist/$asset" --repo "$GITHUB_REPOSITORY" --target 37183d3a33e81945d8488f729fde048fa2bfc444 --latest --title 'v2.1.0 · English translation' --notes 'English translation-only build. Uses the default CodexGlass installation folder in your Windows user profile. This build predates the local themes gallery and custom folder picker.'
+          actual=$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets | jq -er --arg name "$asset" '.assets[] | select(.name == $name) | .size')
+          test "$size" = "$actual"
