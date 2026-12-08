@@ -2,7 +2,7 @@
 
 **Soft glass. Your colors. A whole ocean of ideas.**
 
-[English](README.md) · [繁體中文](README.zh-TW.md) · [Download v2.1.0 EXE](https://github.com/mabyes1/codex-glass-themes/releases/download/v2.1.0/ChatGPT-Glass-Themes-Setup-2.1.0-win-x64.exe) · [Build from source](packaging/README.md)
+[English](README.md) · [繁體中文](README.zh-TW.md) · [Download English installer preview](https://github.com/Acrotwit/codex-glass-themes/releases/download/v2.1.0-english-preview/ChatGPT-Glass-Themes-Setup-2.1.0-English-Preview-win-x64.exe) · [Build from source](packaging/README.md)
 
 Make the Windows Codex app feel like your workspace. Choose clear glass, a favorite image, a quiet aquarium, or the Milky Way. Keep text readable, save your preferences, and launch Codex from its usual icon.
 
@@ -70,8 +70,8 @@ You need the official **Windows x64 Codex package, `OpenAI.Codex`**, installed f
 
 Windows 11 build 22621+ uses native background effects. On older supported builds, the compatibility mode softens the theme inside the window; it does not blur the desktop. ARM64 is not supported by this installer.
 
-1. [Download the v2.1.0 installer](https://github.com/mabyes1/codex-glass-themes/releases/download/v2.1.0/ChatGPT-Glass-Themes-Setup-2.1.0-win-x64.exe), or [build from source](packaging/README.md).
-2. Run the installer under your normal Windows account. Click **「安裝並啟用」** — Install and enable. The default folder is `%USERPROFILE%\CodexGlass`.
+1. [Download the English installer preview](https://github.com/Acrotwit/codex-glass-themes/releases/download/v2.1.0-english-preview/ChatGPT-Glass-Themes-Setup-2.1.0-English-Preview-win-x64.exe), or [build from source](packaging/README.md).
+2. Run the installer under your normal Windows account. Click **Install and enable**. The default folder is `%USERPROFILE%\CodexGlass`.
 3. If Codex was already running during installation, finish your work and **fully quit it once**, then reopen it from its usual Start menu or taskbar icon.
 4. Click **「佈景」** — Theme — near the top of the window. Choose a mode and make it yours.
 
