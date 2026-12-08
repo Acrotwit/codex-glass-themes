@@ -18,7 +18,7 @@ jobs:
           $ErrorActionPreference = 'Stop'
           Get-ChildItem packaging/payload -Filter '*.ps1' -Recurse | ForEach-Object {
             $parseErrors = $null
-            $null = [System.Management.Automation.Language.Parser]::ParseFile($_.FullName,[ref]$null,[ref]$parseErrors)
+            $null = [System.Management.Automation.Language.Parser]::ParseInput([IO.File]::ReadAllText($_.FullName,[Text.Encoding]::UTF8),[ref]$null,[ref]$parseErrors)
             if ($parseErrors) { throw $parseErrors[0].Message }
           }
           & .\packaging\Get-NodeRuntime.ps1
