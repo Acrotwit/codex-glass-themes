@@ -149,6 +149,7 @@ function Sync-PackageThemeHook {
             Write-PackageThemeStatus 'entry-hook' 'Protected ChatGPT entry hook supplies CDP without package-wide debugging'
         }
         return
+    }
     $staged=$script:stagedThemeHook
     if($staged -and $staged.session -and $staged.package.PackageFullName -eq $package.PackageFullName){
         if($script:packageSession){Clear-PackageThemeHook -AllowRemovedPackage}
@@ -189,3 +190,4 @@ function New-PackageThemeSession($package,[string]$imageArgument) {
     [IO.File]::WriteAllText($configPath,($config|ConvertTo-Json),[Text.UTF8Encoding]::new($false))
     Invoke-CodexStartupPhase 'enable-package-hook' {[PackageDebugSession]::new($package.PackageFullName,('"'+$script:packageHookDebugger+'" --config "'+$configPath+'"'),[IntPtr]::Zero,0)}
 }
+

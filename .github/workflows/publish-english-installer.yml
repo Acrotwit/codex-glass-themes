@@ -1,0 +1,39 @@
+name: Publish first English installer preview
+on:
+  push:
+    branches: [release/english-installer-early]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and validate English installer
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Get-ChildItem packaging/payload -Filter '*.ps1' -Recurse | ForEach-Object {
+            $parseErrors = $null
+            $null = [System.Management.Automation.Language.Parser]::ParseFile($_.FullName,[ref]$null,[ref]$parseErrors)
+            if ($parseErrors) { throw $parseErrors[0].Message }
+          }
+          & .\packaging\Get-NodeRuntime.ps1
+          & .\packaging\Build-Installer.ps1 -Version 2.1.0
+      - name: Publish and verify the EXE
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=v2.1.0-english-preview
+          asset=ChatGPT-Glass-Themes-Setup-2.1.0-English-Preview-win-x64.exe
+          mv dist/ChatGPT-Glass-Themes-Setup-2.1.0-win-x64.exe "dist/$asset"
+          size=$(wc -c < "dist/$asset" | tr -d '[:space:]')
+          test "$size" -gt 0
+          gh release create "$tag" "dist/$asset" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title 'v2.1.0 · First English installer preview' --notes 'Based on the first English installer commit, cb718f3, with a missing PowerShell closing brace restored. This build predates the local themes gallery and custom install folder picker. The EXE compiled and bundled scripts passed syntax checks. Live installation and the reported Explorer hang have not been verified.'
+          actual=$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets | jq -er --arg name "$asset" '.assets[] | select(.name == $name) | .size')
+          test "$size" = "$actual"
